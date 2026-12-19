@@ -1,0 +1,9 @@
+{
+  "name": "yukan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "fetch": "node --env-file-if-exists=.env scripts/fetch.mjs"
+  }
+}
