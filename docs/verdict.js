@@ -1,4 +1,4 @@
-// 육안(六眼) — 판정 규칙 (브라우저와 Node가 함께 쓰는 순수 함수)
+// Parallax — 판정 규칙 (브라우저와 Node가 함께 쓰는 순수 함수)
 // 숫자는 GenRank.com API 응답 그대로이고, 아래 판정 문구는 이 서비스의 해석이다(GenRank.com의 순위가 아님).
 
 export const MODEL_NAMES = {

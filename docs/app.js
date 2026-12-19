@@ -1,4 +1,4 @@
-// 육안(六眼) — 화면. 데이터는 scripts/fetch.mjs가 매주 만든 data/*.json (출처: GenRank.com)
+// Parallax — 화면. 데이터는 scripts/fetch.mjs가 매주 만든 data/*.json (출처: GenRank.com)
 import { verdictLine, grade, stability, josa } from './verdict.js';
 
 const app = document.getElementById('app');
@@ -30,8 +30,8 @@ function home(index) {
   app.innerHTML = `
     <section class="hero">
       <p class="eyebrow">GenRank.com 데이터로 만든 AI 추천 교차검증</p>
-      <h1>AI 추천,<br><em>육안</em>으로 확인하세요.</h1>
-      <p class="sub">ChatGPT·Claude·Gemini·네이버·구글 AI에 매주 똑같이 물어본 결과를 나란히 놓았습니다. 한 AI의 답만 믿지 말고, 여섯 AI가 얼마나 같은 답을 했는지 보고 고르세요.</p>
+      <h1>같은 질문,<br><em>여섯 개의 시선.</em></h1>
+      <p class="sub">AI 추천은 어디서 보느냐에 따라 달라집니다. ChatGPT·Claude·Gemini·네이버·구글 AI에 매주 똑같이 물어본 결과를 나란히 놓았습니다. 한 AI의 답만 믿지 말고, 여섯 AI가 얼마나 같은 답을 했는지 보고 고르세요.</p>
       <div class="cta"><a class="btn dark" href="#situations" data-scroll>상황별로 보기</a><a class="btn" href="#/how">판정 방법</a></div>
       <div class="stats">
         <div><small>측정 AI</small><b>6곳</b></div>
@@ -153,8 +153,8 @@ function how() {
   app.innerHTML = `
     ${crumb(['처음', '#/'], '판정 방법')}
     <p class="eyebrow">판정 방법</p>
-    <h1 class="page">숫자는 GenRank.com, 해석은 육안</h1>
-    <p class="lead">GenRank.com은 사람들이 AI에게 묻는 질문을 매주 여섯 AI 서비스에 똑같이 묻고, 답에 나온 브랜드를 셉니다. <span>육안은 그 결과에서 세 가지를 읽어 등급을 붙입니다.</span></p>
+    <h1 class="page">숫자는 GenRank.com, 해석은 Parallax</h1>
+    <p class="lead">GenRank.com은 사람들이 AI에게 묻는 질문을 매주 여섯 AI 서비스에 똑같이 묻고, 답에 나온 브랜드를 셉니다. <span>Parallax는 그 결과에서 세 가지를 읽어 등급을 붙입니다.</span></p>
     <div class="how" style="margin-top:32px">
       <div class="card"><h3>${g('A')} 여러 AI가 같은 답</h3><p>종합 1위를 다섯 곳 이상의 AI가 언급했고, AI마다 가장 많이 꼽은 브랜드도 3분의 2 이상 같습니다.</p></div>
       <div class="card"><h3>${g('B')} 대체로 비슷한 답</h3><p>종합 1위를 절반 이상의 AI가 언급했고, AI들의 최다 언급 브랜드가 크게 갈리지 않습니다.</p></div>

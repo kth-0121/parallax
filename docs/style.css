@@ -19,7 +19,7 @@ button { font: inherit; }
 /* 헤더 */
 .top { position: sticky; top: 0; z-index: 10; background: rgba(251, 251, 249, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .top-in { max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
-.word { font-size: 22px; font-weight: 800; letter-spacing: -.5px; display: flex; align-items: baseline; gap: 6px; }
+.word { font-size: 21px; font-weight: 800; letter-spacing: -.8px; display: flex; align-items: baseline; gap: 6px; }
 .word small { font-size: 12px; font-weight: 600; color: var(--faint); letter-spacing: 2px; }
 .nav { display: flex; gap: 4px; }
 .nav a { padding: 6px 12px; border-radius: 8px; color: var(--sub); font-weight: 500; }
