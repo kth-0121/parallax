@@ -1,6 +1,6 @@
 # Parallax
 
-**같은 질문, 여섯 개의 시선 — AI 추천은 어디서 보느냐에 따라 달라집니다.**
+**AI마다 추천이 다릅니다 — ChatGPT·Claude·Gemini·네이버·구글 AI 6곳의 답을 한 화면에서 비교합니다.**
 
 배포: https://kth-0121.github.io/parallax/
 

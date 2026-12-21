@@ -77,9 +77,18 @@ const summary = (key) => {
 };
 const sums = situations.flatMap((s) => s.categories.map((c) => summary(c.key))).filter(Boolean);
 const weeks = sums.map((x) => x.week).sort();
+// 첫 화면 예시: 같은 질문에 AI들이 꼽은 1위가 가장 제각각인 카테고리들(돌아가며 보여 줌)
+const firstPicks = (key) => {
+  const f = `${OUT}/c/${key}.json`;
+  if (!existsSync(f)) return 0;
+  const q = JSON.parse(readFileSync(f, 'utf8')).question;
+  return q ? new Set(q.answers.map((x) => x.picks[0]).filter(Boolean)).size : 0;
+};
+const featured = [...seen.keys()].map((k) => [k, firstPicks(k)]).filter(([, n]) => n >= 3).sort((x, y) => y[1] - x[1]).slice(0, 6).map(([k]) => k);   // 1위가 가장 제각각인 질문 6개
 const index = {
   generated_at: new Date().toISOString(), latest_week: latest || weeks[weeks.length - 1] || null,
   methodology: sums.find((x) => x.week === weeks[weeks.length - 1])?.methodology ?? null,
+  featured,
   situations: situations.map((s) => ({ ...s, categories: s.categories.map((c) => ({ ...c, ...summary(c.key) })) })),
 };
 writeFileSync(`${OUT}/index.json`, JSON.stringify(index, null, 1));

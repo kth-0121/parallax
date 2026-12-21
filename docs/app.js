@@ -1,5 +1,5 @@
 // Parallax — 화면. 데이터는 scripts/fetch.mjs가 매주 만든 data/*.json (출처: GenRank.com)
-import { verdictLine, grade, stability, josa } from './verdict.js';
+import { verdictLine, grade, stability, josa } from './verdict.js?v=3';
 
 const app = document.getElementById('app');
 const AI_COLORS = { ChatGPT: '#10a37f', Claude: '#d97757', Gemini: '#4285f4', '구글 AI 개요': '#ea4335', '네이버 AI 브리핑': '#03c75a', '네이버 AI탭': '#0b7a5a' };
@@ -29,10 +29,15 @@ function home(index) {
   const pick = (x) => cats.filter((c) => c.grade === x).sort((a, b) => b.agree - a.agree).slice(0, 5);
   app.innerHTML = `
     <section class="hero">
-      <p class="eyebrow">GenRank.com 데이터로 만든 AI 추천 교차검증</p>
-      <h1>같은 질문,<br><em>여섯 개의 시선.</em></h1>
-      <p class="sub">AI 추천은 어디서 보느냐에 따라 달라집니다. ChatGPT·Claude·Gemini·네이버·구글 AI에 매주 똑같이 물어본 결과를 나란히 놓았습니다. 한 AI의 답만 믿지 말고, 여섯 AI가 얼마나 같은 답을 했는지 보고 고르세요.</p>
-      <div class="cta"><a class="btn dark" href="#situations" data-scroll>상황별로 보기</a><a class="btn" href="#/how">판정 방법</a></div>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">GenRank.com 데이터로 만든 AI 추천 비교 서비스</p>
+          <h1>AI마다<br><em>추천이 다릅니다.</em></h1>
+          <p class="sub">같은 질문을 해도 ChatGPT·Claude·Gemini·네이버·구글 AI가 고른 1위는 제각각입니다. Parallax는 AI 6곳의 답을 한 화면에 모아, 그 추천을 얼마나 믿어도 될지 보여 줍니다.</p>
+          <div class="cta"><a class="btn dark" href="#situations" data-scroll>상황별로 보기</a><a class="btn" href="#/how">판정 방법</a></div>
+        </div>
+        <div id="demo" class="demo-slot"></div>
+      </div>
       <div class="stats">
         <div><small>측정 AI</small><b>6곳</b></div>
         <div><small>준비된 카테고리</small><b class="num">${cats.length}개</b></div>
@@ -57,7 +62,40 @@ function home(index) {
       ${highlight('AI마다 1순위가 다른 카테고리', '종합 1위가 있어도 AI마다 가장 많이 꼽은 브랜드는 제각각이었어요. 직접 비교해 보고 고르세요.', pick('C'))}
       ${highlight('여섯 AI가 한목소리인 카테고리', '거의 모든 AI가 같은 브랜드를 가장 많이 꼽았어요.', pick('A'))}
     </div>`;
+  if (index.featured?.length) demo([].concat(index.featured));
   app.querySelector('[data-scroll]').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('situations').scrollIntoView({ behavior: 'smooth' }); });
+}
+
+// 첫 화면 예시: 이번 주 실제 질문들에 AI 6곳이 꼽은 1위를 돌아가며 보여 줌
+let demoTimer = null;
+async function demo(keys) {
+  const box = document.getElementById('demo');
+  if (!box) return;
+  const list = (await Promise.all(keys.map((k) => load(`data/c/${encodeURIComponent(k)}.json`).catch(() => null)))).filter((d) => d?.question);
+  if (!list.length) return;
+  let i = 0, paused = false;
+  const card = (d) => {
+    const kinds = new Set(d.question.answers.map((a) => a.picks[0]).filter(Boolean)).size;
+    return `<a class="demo-in" href="#/c/${d.key}">
+      <p class="dq"><span>실제 질문 · ${esc(d.question.week)} 주 · ${esc(d.name)}</span>“${esc(d.question.text)}”</p>
+      <ol class="dlist">${d.question.answers.map((a) => `<li>${ai(a.model)}<b>${esc(a.picks[0] || '추천 없음')}</b></li>`).join('')}</ol>
+      <p class="dfoot"><span>AI 6곳이 1위로 꼽은 브랜드 <b>${kinds}가지</b></span><span class="dmore">비교 전체 보기 →</span></p></a>`;
+  };
+  box.innerHTML = `<div class="demo" aria-live="polite"><div class="demo-body">${card(list[0])}</div>
+    ${list.length > 1 ? `<div class="ddots" role="tablist" aria-label="예시 질문">${list.map((d, k) => `<button type="button" role="tab" aria-label="${esc(d.name)}" aria-selected="${k === 0}"></button>`).join('')}</div>` : ''}</div>`;
+  const body = box.querySelector('.demo-body'), dots = [...box.querySelectorAll('.ddots button')];
+  const show = (k) => {
+    i = (k + list.length) % list.length;
+    body.classList.add('fade');
+    setTimeout(() => { body.innerHTML = card(list[i]); body.classList.remove('fade'); dots.forEach((b, n) => b.setAttribute('aria-selected', n === i)); }, 220);
+  };
+  dots.forEach((b, n) => b.addEventListener('click', () => show(n)));
+  box.addEventListener('mouseenter', () => { paused = true; });
+  box.addEventListener('mouseleave', () => { paused = false; });
+  clearInterval(demoTimer);
+  if (list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    demoTimer = setInterval(() => { if (!paused && document.body.contains(box)) show(i + 1); else if (!document.body.contains(box)) clearInterval(demoTimer); }, 4000);
+  }
 }
 
 const highlight = (title, desc, list) => `<div class="card"><h3>${esc(title)}</h3><p class="d">${esc(desc)}</p>

@@ -1,7 +1,15 @@
 {
- "generated_at": "2026-12-21T01:46:48.013Z",
+ "generated_at": "2026-12-21T01:59:43.469Z",
  "latest_week": "2026-12-20",
  "methodology": "7.2",
+ "featured": [
+  "products-pets-dog-food",
+  "products-pets-tech",
+  "products-baby-diapering",
+  "products-baby-formula",
+  "products-home-appliances-major",
+  "services-education-coding"
+ ],
  "situations": [
   {
    "id": "moving",
