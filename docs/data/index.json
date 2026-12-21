@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T05:26:04.552Z",
- "latest_week": "2026-12-13",
- "methodology": "7.1",
+ "generated_at": "2026-12-21T01:46:48.013Z",
+ "latest_week": "2026-12-20",
+ "methodology": "7.2",
  "situations": [
   {
    "id": "moving",
@@ -16,41 +16,41 @@
      "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-telecom-internet",
      "name": "인터넷 및 IPTV",
      "leader": "KT",
-     "grade": "B",
-     "gradeText": "대체로 비슷한 답",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-home-furniture",
      "name": "가구",
-     "leader": "이케아",
-     "grade": "B",
-     "gradeText": "대체로 비슷한 답",
+     "leader": "한샘",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-home-mattresses",
      "name": "매트리스",
      "leader": "템퍼",
-     "grade": "B",
-     "gradeText": "대체로 비슷한 답",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-home-cleaning",
@@ -58,21 +58,21 @@
      "leader": "미소",
      "grade": "A",
      "gradeText": "여러 AI가 같은 답",
-     "agree": 5,
+     "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-logistics-storage",
      "name": "셀프스토리지 및 짐보관",
-     "leader": "미니창고 다락",
+     "leader": "편안창고",
      "grade": "A",
      "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-rental",
@@ -82,8 +82,8 @@
      "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     }
    ]
   },
@@ -100,63 +100,63 @@
      "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-baby-strollers",
      "name": "유모차 및 카시트",
      "leader": "조이 아이스핀 360",
-     "grade": "C",
-     "gradeText": "AI마다 1순위가 달라요",
+     "grade": "B",
+     "gradeText": "대체로 비슷한 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-baby-diapering",
      "name": "기저귀 및 물티슈",
      "leader": "하기스",
-     "grade": "B",
-     "gradeText": "대체로 비슷한 답",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-baby-formula",
      "name": "분유",
      "leader": "압타밀",
-     "grade": "A",
-     "gradeText": "여러 AI가 같은 답",
-     "agree": 6,
-     "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
-    },
-    {
-     "key": "products-baby-nursery",
-     "name": "유아 가구 및 아기침대",
-     "leader": "꿈비",
      "grade": "C",
      "gradeText": "AI마다 1순위가 달라요",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
+    },
+    {
+     "key": "products-baby-nursery",
+     "name": "유아 가구 및 아기침대",
+     "leader": "도노도노",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-health-pediatrics",
      "name": "소아과",
      "leader": "서울대학교어린이병원",
-     "grade": "B",
-     "gradeText": "대체로 비슷한 답",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     }
    ]
   },
@@ -167,27 +167,69 @@
    "categories": [
     {
      "key": "services-events-wedding",
-     "name": "웨딩플래너 및 웨딩홀"
+     "name": "웨딩플래너 및 웨딩홀",
+     "leader": "다이렉트 결혼준비",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-events-photography",
-     "name": "사진 스튜디오"
+     "name": "사진 스튜디오",
+     "leader": "오디티모드",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-home-appliances-major",
-     "name": "대형 가전"
+     "name": "대형 가전",
+     "leader": "LG전자",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-fashion-jewelry",
-     "name": "주얼리"
+     "name": "주얼리",
+     "leader": "Cartier",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-events-florists",
-     "name": "꽃집"
+     "name": "꽃집",
+     "leader": "꾸까",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
+     "agree": 5,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "places-accommodations",
-     "name": "호텔 및 숙박"
+     "name": "호텔 및 숙박",
+     "leader": "파라다이스시티",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 5,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     }
    ]
   },
@@ -204,8 +246,8 @@
      "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-pets-cat-food",
@@ -215,8 +257,8 @@
      "gradeText": "여러 AI가 같은 답",
      "agree": 6,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-pets-vets",
@@ -226,27 +268,41 @@
      "gradeText": "AI마다 1순위가 달라요",
      "agree": 4,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-pets-grooming",
      "name": "반려동물 미용",
      "leader": "야옹아 멍멍해봐",
-     "grade": "B",
-     "gradeText": "대체로 비슷한 답",
-     "agree": 6,
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 5,
      "total": 6,
-     "week": "2026-12-13",
-     "methodology": "7.1"
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-pets-boarding",
-     "name": "반려동물 호텔 및 펫시팅"
+     "name": "반려동물 호텔 및 펫시팅",
+     "leader": "와요 (WAYO) 펫시터",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-pets-tech",
-     "name": "펫테크 기기"
+     "name": "펫테크 기기",
+     "leader": "디클펫 AT-310",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     }
    ]
   },
@@ -257,27 +313,69 @@
    "categories": [
     {
      "key": "software-hr-jobs",
-     "name": "채용 플랫폼"
+     "name": "채용 플랫폼",
+     "leader": "사람인",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-education-certification",
-     "name": "공무원 및 자격증 학원"
+     "name": "공무원 및 자격증 학원",
+     "leader": "에듀윌",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-education-online",
-     "name": "인터넷 강의"
+     "name": "인터넷 강의",
+     "leader": "클래스101",
+     "grade": "B",
+     "gradeText": "대체로 비슷한 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-education-coding",
-     "name": "코딩 부트캠프"
+     "name": "코딩 부트캠프",
+     "leader": "삼성청년SW아카데미",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "software-education-languages",
-     "name": "언어 학습 앱"
+     "name": "언어 학습 앱",
+     "leader": "듀오링고",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-fashion-suits",
-     "name": "정장 및 와이셔츠"
+     "name": "정장 및 와이셔츠",
+     "leader": "지오지아",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     }
    ]
   },
@@ -288,27 +386,69 @@
    "categories": [
     {
      "key": "services-travel-airlines",
-     "name": "항공사"
+     "name": "항공사",
+     "leader": "Singapore Airlines",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-travel-booking",
-     "name": "여행사 및 예약 플랫폼"
+     "name": "여행사 및 예약 플랫폼",
+     "leader": "여기어때",
+     "grade": "B",
+     "gradeText": "대체로 비슷한 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "places-accommodations",
-     "name": "호텔 및 숙박"
+     "name": "호텔 및 숙박",
+     "leader": "파라다이스시티",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 5,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-fashion-luggage",
-     "name": "캐리어 및 여행가방"
+     "name": "캐리어 및 여행가방",
+     "leader": "아메리칸투어리스트",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "software-lifestyle-translation",
-     "name": "번역 앱"
+     "name": "번역 앱",
+     "leader": "파파고",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-financial-creditcards",
-     "name": "신용카드"
+     "name": "신용카드",
+     "leader": "신한카드 Mr.Life",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     }
    ]
   },
@@ -319,27 +459,69 @@
    "categories": [
     {
      "key": "products-health-vitamins",
-     "name": "비타민 및 영양제"
+     "name": "비타민 및 영양제",
+     "leader": "정관장 (KGC인삼공사 브랜드)",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-fitness-gyms",
-     "name": "헬스장"
+     "name": "헬스장",
+     "leader": "스포애니",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-fitness-yoga",
-     "name": "요가 및 필라테스 스튜디오"
+     "name": "요가 및 필라테스 스튜디오",
+     "leader": "민주필라테스",
+     "grade": "C",
+     "gradeText": "AI마다 1순위가 달라요",
+     "agree": 5,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "services-health-checkup",
-     "name": "건강검진센터"
+     "name": "건강검진센터",
+     "leader": "한국의학연구소",
+     "grade": "B",
+     "gradeText": "대체로 비슷한 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "software-health-fitness",
-     "name": "피트니스 및 운동 앱"
+     "name": "피트니스 및 운동 앱",
+     "leader": "나이키 트레이닝 클럽",
+     "grade": "B",
+     "gradeText": "대체로 비슷한 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     },
     {
      "key": "products-health-massage",
-     "name": "마사지 및 리커버리 기기"
+     "name": "마사지 및 리커버리 기기",
+     "leader": "바디프랜드",
+     "grade": "A",
+     "gradeText": "여러 AI가 같은 답",
+     "agree": 6,
+     "total": 6,
+     "week": "2026-12-20",
+     "methodology": "7.2"
     }
    ]
   }

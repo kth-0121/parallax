@@ -45,7 +45,7 @@ Parallax(시차)는 같은 대상도 보는 위치에 따라 달라 보이는 �
 ## 구조
 
 ```
-config/situations.json   상황 7개와 카테고리 41개
+config/situations.json   상황 7개와 카테고리 42개
 scripts/genrank.mjs      API 클라이언트 (분당 한도 간격, 429/503 재시도)
 scripts/fetch.mjs        주간 빌드: 카테고리마다 API 5건 → docs/data/c/{key}.json, docs/data/index.json
 docs/                    GitHub Pages로 배포되는 정적 화면 (index.html, app.js, verdict.js, style.css)
