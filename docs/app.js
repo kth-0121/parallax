@@ -66,6 +66,30 @@ function home(index) {
   app.querySelector('[data-scroll]').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('situations').scrollIntoView({ behavior: 'smooth' }); });
 }
 
+// 같은 질문에 AI마다 꼽은 1위를 선으로 잇는 그림 (같은 답이면 선이 한 점으로 모이고, 다르면 흩어짐)
+const cut = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
+function flow(answers, { W = 520, rowH = 46, lead = null } = {}) {
+  const rows = answers.map((a) => ({ m: a.model, p: a.status === 'ok' && a.picks[0] ? a.picks[0] : null }));
+  const counts = new Map();
+  for (const r of rows) counts.set(r.p ?? '추천 없음', (counts.get(r.p ?? '추천 없음') || 0) + 1);
+  const brands = [...counts.entries()].sort((x, y) => (x[0] === '추천 없음') - (y[0] === '추천 없음') || y[1] - x[1]);
+  const H = rowH * rows.length + 8, ax = 150, bx = W - 196;
+  const yA = (i) => 4 + rowH * (i + 0.5);
+  const gap = (H - 8) / brands.length, yB = new Map(brands.map(([b], k) => [b, 4 + gap * (k + 0.5)]));
+  const paths = rows.map((r, i) => {
+    const b = r.p ?? '추천 없음', y1 = yA(i), y2 = yB.get(b), c = AI_COLORS[r.m] || '#9a9ea5';
+    return `<path d="M${ax},${y1.toFixed(1)} C${(ax + bx) / 2},${y1.toFixed(1)} ${(ax + bx) / 2},${y2.toFixed(1)} ${bx},${y2.toFixed(1)}" pathLength="1" stroke="${c}" class="fl${r.p ? '' : ' none'}" style="animation-delay:${(i * 0.09).toFixed(2)}s"/>`;
+  }).join('');
+  const aiNodes = rows.map((r, i) => `<g><text x="${ax - 14}" y="${yA(i) + 5}" text-anchor="end" class="fa">${esc(r.m)}</text><circle cx="${ax}" cy="${yA(i)}" r="5" fill="${AI_COLORS[r.m] || '#9a9ea5'}"/></g>`).join('');
+  const bNodes = brands.map(([b, n], k) => {
+    const y = yB.get(b), r = 5 + 3.2 * (n - 1), none = b === '추천 없음', hit = lead && b === lead;
+    return `<g class="fb" style="animation-delay:${(0.45 + k * 0.06).toFixed(2)}s"><circle cx="${bx}" cy="${y}" r="${r}" class="${none ? 'bn' : hit ? 'bh' : 'bb'}"/>
+      <text x="${bx + r + 10}" y="${y + 5}" class="${none ? 'ft none' : 'ft'}">${esc(cut(b, n > 1 ? 11 : 15))}${n > 1 ? ` <tspan class="fc">AI ${n}곳</tspan>` : ''}</text><title>${esc(b)}</title></g>`;
+  }).join('');
+  const label = `AI ${rows.length}곳의 1위: ${brands.map(([b, n]) => `${b} ${n}곳`).join(', ')}`;
+  return `<svg class="flow" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${paths}${aiNodes}${bNodes}</svg>`;
+}
+
 // 첫 화면 예시: 이번 주 실제 질문들에 AI 6곳이 꼽은 1위를 돌아가며 보여 줌
 let demoTimer = null;
 async function demo(keys) {
@@ -76,10 +100,12 @@ async function demo(keys) {
   let i = 0, paused = false;
   const card = (d) => {
     const kinds = new Set(d.question.answers.map((a) => a.picks[0]).filter(Boolean)).size;
+    const lead = [...d.question.answers.map((a) => a.picks[0]).filter(Boolean).reduce((m, p) => m.set(p, (m.get(p) || 0) + 1), new Map())].sort((x, y) => y[1] - x[1])[0];
+    const msg = kinds <= 1 ? `AI들이 <b>한목소리</b>로 같은 브랜드를 꼽았어요` : lead && lead[1] >= 3 ? `AI ${lead[1]}곳이 같은 답, 나머지는 <b>${kinds - 1}갈래</b>로 갈렸어요` : `1위가 <b>${kinds}갈래</b>로 갈렸어요`;
     return `<a class="demo-in" href="#/c/${d.key}">
       <p class="dq"><span>실제 질문 · ${esc(d.question.week)} 주 · ${esc(d.name)}</span>“${esc(d.question.text)}”</p>
-      <ol class="dlist">${d.question.answers.map((a) => `<li>${ai(a.model)}<b>${esc(a.picks[0] || '추천 없음')}</b></li>`).join('')}</ol>
-      <p class="dfoot"><span>AI 6곳이 1위로 꼽은 브랜드 <b>${kinds}가지</b></span><span class="dmore">비교 전체 보기 →</span></p></a>`;
+      ${flow(d.question.answers)}
+      <p class="dfoot"><span>${msg}</span><span class="dmore">비교 전체 보기 →</span></p></a>`;
   };
   box.innerHTML = `<div class="demo" aria-live="polite"><div class="demo-body">${card(list[0])}</div>
     ${list.length > 1 ? `<div class="ddots" role="tablist" aria-label="예시 질문">${list.map((d, k) => `<button type="button" role="tab" aria-label="${esc(d.name)}" aria-selected="${k === 0}"></button>`).join('')}</div>` : ''}</div>`;
@@ -165,6 +191,7 @@ function category(d, index) {
 
     ${q ? `<section class="box wide"><h2>같은 질문, 여섯 AI의 대답 · ${esc(q.week)} 주</h2>
       <p class="question">“${esc(q.text)}”</p>
+      <div class="flow-wrap">${flow(q.answers, { W: 760, rowH: 44, lead: lead?.name })}</div>
       <ul class="qgrid">${q.answers.map((a) => `<li>
         ${ai(a.model)}
         ${a.status !== 'ok' ? '<p class="none">이번 주에는 답변이 없었어요</p>'
